@@ -22,13 +22,13 @@
 
   function emphasisFor(text, y) {
     if (/^(24|288|12|4)$/.test(text) && y < 120) return 1.04;
-    if (/^[1-9]$/.test(text) && y >= 120 && y <= 620) return 1.65;
+    if (/^[1-9]$/.test(text) && y >= 120 && y <= 620) return 1.12;
     if (/^(HUNT|RUSH|ZEN|DAILY) ·/.test(text)) return 1.08;
-    if (text === 'Misregistration') return 0.9;
+    if (text === 'Misregistration') return 1;
     if (text.length > 18 && seriesNames.has(text)) return 1;
     if (seriesNames.has(text)) return 1.05;
     if (kindNames.has(text)) return 1.08;
-    if (/to find/.test(text)) return 1.15;
+    if (/to find/.test(text)) return 1;
     if (/^kind \d+ of 12$/.test(text)) return 1.12;
     return 1;
   }

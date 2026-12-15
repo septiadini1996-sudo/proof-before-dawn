@@ -115,18 +115,33 @@ export function drawStamp(ctx, fault, number, showTag) {
   ctx.save();
   ctx.translate(fault.x, fault.y);
   ctx.rotate(((number * 37) % 13) - 6 ? (((number * 37) % 13) - 6) * 0.012 : 0);
-  ctx.fillStyle = "rgba(244,234,211,0.88)";
-  ctx.strokeStyle = STAMP_INK;
-  ctx.lineWidth = 5;
+  // Transparent gold ring: the faulted object stays visible inside
+  // the stamp, and the number rides a small badge on the ring edge
+  // instead of an opaque disc swallowing the poster art.
+  ctx.fillStyle = "rgba(255,198,58,0.10)";
+  ctx.strokeStyle = "#ffc63a";
+  ctx.lineWidth = 6;
   ctx.beginPath();
-  ctx.arc(0, 0, 23, 0, Math.PI * 2);
+  ctx.arc(0, 0, 25, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  ctx.strokeStyle = STAMP_INK;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(0, 0, 29, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.fillStyle = "rgba(244,234,211,0.96)";
+  ctx.strokeStyle = STAMP_INK;
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.arc(19, -19, 13, 0, Math.PI * 2);
   ctx.fill();
   ctx.stroke();
   ctx.fillStyle = STAMP_INK;
-  ctx.font = "900 21px Arial, sans-serif";
+  ctx.font = "900 17px Arial, sans-serif";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.fillText(String(number), 0, 1);
+  ctx.fillText(String(number), 19, -18);
   ctx.textBaseline = "alphabetic";
   if (showTag) {
     const tag = fault.kindName.toUpperCase();
@@ -157,10 +172,16 @@ export function drawBlot(ctx, blot) {
   }
   ctx.closePath();
   ctx.fill();
+  // Cream pill behind the penalty so -5s reads at thumbnail size.
+  ctx.fillStyle = "rgba(244,234,211,0.95)";
+  ctx.fillRect(14, -13, 46, 26);
+  ctx.strokeStyle = "#d7263d";
+  ctx.lineWidth = 3;
+  ctx.strokeRect(14, -13, 46, 26);
   ctx.fillStyle = "#d7263d";
-  ctx.font = "900 19px Arial, sans-serif";
+  ctx.font = "900 20px Arial, sans-serif";
   ctx.textAlign = "center";
-  ctx.fillText("-5s", 30, 6);
+  ctx.fillText("-5s", 37, 7);
   ctx.restore();
 }
 

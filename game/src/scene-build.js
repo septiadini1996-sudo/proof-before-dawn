@@ -40,18 +40,18 @@ function buildingRow(seriesIndex, posterIndex, push) {
         rows: 3 + ((i + posterIndex) % 4),
         roof: ROOFS[(i + seriesIndex) % ROOFS.length],
       });
-    x += widths[i] + 11;
+    x += widths[i] + 18;
   }
 }
 
 function focusObject(series, push) {
-  push('focus', 238, 96, 164, 210, series.focus, 'mid', { focus: series.focus });
+  push('focus', 252, 108, 138, 196, series.focus, 'mid', { focus: series.focus });
 }
 
 function stallRow(push) {
-  const xs = [36, 196, 372, 512];
+  const xs = [30, 188, 368, 512];
   for (let i = 0; i < xs.length; i += 1) {
-    push('stall', xs[i], 286, 118, 86, 'market stall',
+    push('stall', xs[i], 290, 102, 82, 'market stall',
       i % 2 === 0 ? 'mid' : 'accent', { stripes: 7 });
   }
 }
@@ -66,9 +66,9 @@ function groundBands(push) {
 }
 
 function groupRows(push) {
-  push('group', 60, 92, 520, 34, 'string of lamps', 'mid', { n: 10, shape: 'bulb' });
-  push('group', 84, 150, 470, 30, 'bunting flags', 'mid', { n: 9, shape: 'flag' });
-  push('group', 120, 238, 400, 26, 'row of crates', 'mid', { n: 8, shape: 'crate' });
+  push('group', 60, 92, 520, 34, 'string of lamps', 'mid', { n: 8, shape: 'bulb' });
+  push('group', 84, 150, 470, 30, 'bunting flags', 'mid', { n: 7, shape: 'flag' });
+  push('group', 140, 242, 360, 24, 'row of crates', 'mid', { n: 5, shape: 'crate' });
   push('group', 70, 352, 500, 22, 'paving stones', 'mid', { n: 10, shape: 'stone' });
 }
 

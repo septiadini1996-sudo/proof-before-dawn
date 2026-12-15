@@ -25,7 +25,8 @@ export function buildHud(root) {
     '<div class="stack-label">SPOILAGE STACK</div>' +
     '<div class="stack-red">RED LINE</div>';
   hud.loupe.innerHTML =
-    '<span class="loupe-ring"></span><span class="loupe-dots"></span>';
+    '<span class="loupe-ring"></span><span class="loupe-word">HINT</span>' +
+    '<span class="loupe-dots"></span>';
   return hud;
 }
 

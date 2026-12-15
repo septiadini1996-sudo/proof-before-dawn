@@ -44,9 +44,10 @@ html, body {
   position: absolute;
   left: 0;
   right: 0;
-  top: 11.2%;
+  top: 10.05%;
   text-align: center;
-  font-size: clamp(13px, 1.9vw, 25px);
+  font-size: clamp(13px, 1.85vw, 24px);
+  line-height: 1.15;
   font-weight: 900;
   text-shadow: 0 2px 0 rgba(0, 0, 0, 0.5);
 }

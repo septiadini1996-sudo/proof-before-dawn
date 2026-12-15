@@ -53,16 +53,20 @@ export function drawRack(ctx, progress) {
     ctx.fillStyle = HUD_PLATE;
     ctx.fillRect(x, y + 240, 384, 48);
     ctx.fillStyle = HUD_CREAM;
-    ctx.font = "900 23px Arial, sans-serif";
+    ctx.font = "900 22px Arial, sans-serif";
     ctx.fillText(series.name, x + 12, y + 274);
-    ctx.font = "900 19px Arial, sans-serif";
+    ctx.font = "900 17px Arial, sans-serif";
     ctx.fillStyle = "#ffc63a";
     const stars = progress.stars[series.id + "-0"] || 0;
+    // Right-aligned inside the card so the last star can never be
+    // clipped by the card edge, however long the series name is.
+    ctx.textAlign = "right";
     ctx.fillText(
       "12 to find · " + "★".repeat(stars) + "☆".repeat(3 - stars),
-      x + 252,
+      x + 372,
       y + 274
     );
+    ctx.textAlign = "left";
   });
   // modes row
   MODES.forEach((mode, i) => {
