@@ -1,3 +1,4 @@
-// People enter through the contrast layer: jewel coats, bright heads,
-// and firm violet outlines, drawn by the toy-diorama renderer beneath.
-export { drawFigure, inkColor, swappedInk } from "./figure-contrast.js";
+// People enter through the living layer: big characterful figures in
+// depth tiers, jewel coats and bright heads from the contrast layer
+// beneath, standing on their own shadows in the dawn plaza.
+export { drawFigure, inkColor, swappedInk } from "./living-figures.js";

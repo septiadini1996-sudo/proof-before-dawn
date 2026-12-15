@@ -434,3 +434,4 @@ if (diffParams.get("shot") === "diff") {
 requestAnimationFrame(loop);
 
 import './diorama-depth.js';
+import './living-world.js';
