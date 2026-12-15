@@ -1,5 +1,9 @@
 # PROOF BEFORE DAWN
 
+[![make.fun · best-spot-the-difference-game-20261215-0400](https://make.fun/badge/best-spot-the-difference-game-20261215-0400.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
+[![rank](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/septiadini1996-sudo/proof-before-dawn/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
+[![reward](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/septiadini1996-sudo/proof-before-dawn/reward.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
+
 **PROOF BEFORE DAWN - every fault you stamp saves the press run before the spoilage stack buries the shop: 24 posters, 288 faults, 12 fault kinds, 6 poster series, 4 modes**
 
 You are the night proofreader in a risograph print shop. Compare
