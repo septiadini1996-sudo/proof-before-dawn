@@ -1,165 +1,163 @@
-// Builds one poster as a list of named objects in logical 640x480 space.
-// The proof draws this list as-is; the press sheet draws the same list
-// after twelve named mutations. Nothing else may differ.
-import { SERIES } from "./catalog.js";
-import { makeRng } from "./rng.js";
+// Poster scene layout, written from the work card specification.
+// One logical poster is 640 by 480. Every object is plain data;
+// the fault plan mutates named objects and both panels render the
+// same list, so the panels can only differ at planted faults.
+//
+// Clarity pass: twelve figures in three vertically spaced rows
+// with graded sizes instead of three overlapping rows. The
+// ground band stays readable at contact-sheet thumbnail size.
+import { SERIES } from './catalog.js';
 
-let nextId = 1;
-function obj(type, x, y, w, h, label, extra) {
-  return Object.assign(
-    { id: nextId++, type, x, y, w, h, label, ink: "mid", seed: nextId * 7919 },
-    extra || {}
-  );
+const POSES = ['wave', 'carry', 'walk', 'stand'];
+const HATS = ['cap', 'scarf', 'brim', 'none'];
+const ROOFS = ['dome', 'gable', 'flat'];
+const FIGURE_INKS = ['dark', 'accent', 'mid', 'dark'];
+
+function seedFor(seriesIndex, posterIndex, slot) {
+  return 7919 * (slot + 1);
 }
 
-function skyline(rng, series) {
-  const out = [];
+function makeObject(slot, type, x, y, w, h, label, ink, extra) {
+  const base = { id: slot, type, x, y, w, h, label, ink };
+  return Object.assign(base, extra || {});
+}
+
+function skyObjects(push) {
+  push('moon', 528, 34, 54, 54, 'crescent moon', 'accent');
+  push('stars', 40, 26, 420, 70, 'field of stars', 'mid', { n: 11 });
+}
+
+function buildingRow(seriesIndex, posterIndex, push) {
+  const widths = [85, 58, 86, 66, 64, 57, 54, 71];
+  const heights = [121, 172, 214, 161, 126, 172, 108, 155];
   let x = 18;
-  let lastH = 0;
-  while (x < 600) {
-    const w = rng.int(52, 86);
-    let h = rng.int(96, 196);
-    if (Math.abs(h - lastH) < 24) h += 34;
-    lastH = h;
-    out.push(
-      obj("building", x, 336 - h, w, h, "rooftop block", {
-        ink: rng.chance(0.5) ? "mid" : "accent",
-        cols: Math.max(2, Math.floor(w / 18)),
-        rows: Math.max(2, Math.floor(h / 34)),
-        roof: rng.pick(["flat", "gable", "dome"]),
-      })
-    );
-    x += w + rng.int(4, 14);
+  for (let i = 0; i < widths.length; i += 1) {
+    const lift = ((posterIndex + i) % 3) * 9;
+    const h = heights[i] + lift;
+    push('building', x, 336 - h, widths[i], h, 'rooftop block',
+      i % 2 === 0 ? 'mid' : 'accent', {
+        cols: 3 + (i % 3),
+        rows: 3 + ((i + posterIndex) % 4),
+        roof: ROOFS[(i + seriesIndex) % ROOFS.length],
+      });
+    x += widths[i] + 11;
   }
-  return out;
 }
 
-function stalls(rng) {
-  const out = [];
-  const spots = [36, 196, 356, 486];
-  spots.forEach((x, i) => {
-    out.push(
-      obj("stall", x + rng.int(-6, 6), 286, 118, 86, "market stall", {
-        ink: i % 2 ? "accent" : "mid",
-        stripes: 7,
-      })
-    );
-  });
-  return out;
+function focusObject(series, push) {
+  push('focus', 238, 96, 164, 210, series.focus, 'mid', { focus: series.focus });
 }
 
-function figures(rng, series) {
-  const out = [];
-  const rows = [
-    { y: 372, h: 40, n: 4 },
-    { y: 404, h: 46, n: 4 },
-    { y: 436, h: 52, n: 4 },
+function stallRow(push) {
+  const xs = [42, 200, 360, 490];
+  for (let i = 0; i < xs.length; i += 1) {
+    push('stall', xs[i], 286, 118, 86, 'market stall',
+      i % 2 === 0 ? 'mid' : 'accent', { stripes: 7 });
+  }
+}
+
+function groundBands(push) {
+  push('shadow', 96, 366, 120, 44, 'stall shadow', 'mid', { pitch: 7 });
+  push('shadow', 330, 392, 130, 42, 'awning shadow', 'mid', { pitch: 7 });
+  push('shadow', 470, 350, 104, 40, 'roof shadow', 'mid', { pitch: 7 });
+  push('overlap', 150, 300, 92, 54, 'lit overlap', 'mid');
+  push('overlap', 398, 306, 92, 54, 'sign glow overlap', 'mid');
+  push('overlap', 262, 344, 84, 48, 'lamp overlap', 'mid');
+}
+
+function groupRows(push) {
+  push('group', 60, 92, 520, 34, 'string of lamps', 'mid', { n: 10, shape: 'bulb' });
+  push('group', 84, 150, 470, 30, 'bunting flags', 'mid', { n: 9, shape: 'flag' });
+  push('group', 120, 238, 400, 26, 'row of crates', 'mid', { n: 8, shape: 'crate' });
+  push('group', 70, 352, 500, 22, 'paving stones', 'mid', { n: 10, shape: 'stone' });
+}
+
+function propRow(series, push) {
+  const spots = [
+    ['lamp', 41, 330, 'mid'],
+    ['crate', 130, 315, 'accent'],
+    ['prop', 240, 317, 'mid'],
+    ['prop', 331, 317, 'accent'],
+    ['lamp', 415, 327, 'mid'],
+    ['crate', 523, 324, 'accent'],
   ];
-  rows.forEach((row, r) => {
-    for (let i = 0; i < row.n; i++) {
-      const x = 44 + i * 148 + rng.int(-18, 18) + r * 26;
-      out.push(
-        obj("figure", x, row.y - row.h, 30, row.h, "night worker", {
-          ink: rng.pick(["mid", "accent", "dark"]),
-          pose: rng.pick(["stand", "walk", "carry", "wave"]),
-          hat: rng.pick(["cap", "brim", "scarf", "none"]),
+  for (const [type, x, y, ink] of spots) {
+    const label = type === 'prop' ? series.prop : type;
+    push(type, x, y, 34, 48, label, ink, { dir: x < 320 ? 1 : -1, prop: series.prop });
+  }
+}
+
+function figureRows(series, seriesIndex, posterIndex, push) {
+  // Three rows of four. Back row smaller and higher, front larger;
+  // horizontal gaps stay wider than one figure so silhouettes never
+  // merge into a crowd at thumbnail size.
+  const rows = [
+    { y: 310, w: 26, h: 34, xs: [38, 180, 323, 506] },
+    { y: 352, w: 30, h: 42, xs: [66, 211, 372, 501] },
+    { y: 392, w: 34, h: 46, xs: [108, 239, 402, 539] },
+  ];
+  let n = 0;
+  for (const row of rows) {
+    for (const x of row.xs) {
+      push('figure', x, row.y, row.w, row.h, 'night worker',
+        FIGURE_INKS[(n + posterIndex) % FIGURE_INKS.length], {
+          pose: POSES[(n + seriesIndex) % POSES.length],
+          hat: HATS[(n + posterIndex) % HATS.length],
           prop: series.prop,
-          dir: rng.chance(0.5) ? 1 : -1,
-        })
-      );
+          dir: x < 320 ? 1 : -1,
+        });
+      n += 1;
     }
+  }
+}
+
+function signObjects(series, push) {
+  push('caption-sign', 170, 438, 300, 28, 'caption sign', 'mid', {
+    text: series.caption,
+    faultText: series.captionFault,
   });
-  return out;
-}
-
-function groups(rng) {
-  const out = [];
-  out.push(obj("group", 60, 92, 520, 34, "string of lamps", { n: 9, shape: "bulb" }));
-  out.push(obj("group", 84, 150, 470, 30, "bunting flags", { n: 8, shape: "flag" }));
-  out.push(obj("group", 120, 238, 400, 26, "row of crates", { n: 6, shape: "crate" }));
-  out.push(obj("group", 70, 352, 500, 22, "paving stones", { n: 10, shape: "stone" }));
-  return out;
-}
-
-function props(rng, series) {
-  const out = [];
-  const kinds = ["lamp", "crate", "prop", "prop", "lamp", "crate"];
-  kinds.forEach((type, i) => {
-    const x = 40 + i * 96 + rng.int(-10, 10);
-    out.push(
-      obj(type, x, 318 + rng.int(-8, 14), 34, 48, type === "prop" ? series.prop : type, {
-        ink: i % 2 ? "accent" : "mid",
-        dir: i % 2 ? -1 : 1,
-        prop: series.prop,
-      })
-    );
+  const firstWord = series.caption.split(' ')[0];
+  push('word-sign', 470, 152, 118, 30, 'hanging sign', 'mid', {
+    text: firstWord,
+    faultText: firstWord,
   });
-  return out;
-}
-
-function patches(rng) {
-  const out = [];
-  out.push(obj("shadow", 96, 366, 120, 44, "stall shadow", { pitch: 7 }));
-  out.push(obj("shadow", 330, 392, 130, 42, "awning shadow", { pitch: 7 }));
-  out.push(obj("shadow", 470, 350, 104, 40, "roof shadow", { pitch: 7 }));
-  out.push(obj("overlap", 150, 300, 92, 54, "lit overlap", {}));
-  out.push(obj("overlap", 398, 306, 92, 54, "sign glow overlap", {}));
-  out.push(obj("overlap", 262, 344, 84, 48, "lamp overlap", {}));
-  return out;
-}
-
-function signs(series, posterIndex) {
-  const out = [];
-  out.push(
-    obj("caption-sign", 170, 438, 300, 28, "caption sign", {
-      text: series.caption,
-      faultText: series.captionFault,
-    })
-  );
-  out.push(
-    obj("word-sign", 470, 152, 118, 30, "hanging sign", {
-      text: series.caption.split(" ")[0],
-      faultText: series.captionFault.split(" ")[0],
-    })
-  );
-  const plates = [series.digits, String(12 + posterIndex * 7), String(64 - posterIndex * 9)];
-  plates.forEach((text, i) => {
-    out.push(
-      obj("digit-plate", 52 + i * 238, 206 + (i % 2) * 44, 56, 36, "number plate", {
-        text,
-        faultText: text.split("").reverse().join(""),
-      })
-    );
-  });
-  return out;
-}
-
-function focusObject(series) {
-  return obj("focus", 238, 96, 164, 210, series.focus, {
-    ink: "mid",
-    focus: series.focus,
-  });
+  const plates = [
+    [52, 206, series.digits],
+    [290, 250, '12'],
+    [528, 206, '64'],
+  ];
+  for (const [x, y, text] of plates) {
+    push('digit-plate', x, y, 56, 36, 'number plate', 'mid', {
+      text,
+      faultText: text.split('').reverse().join(''),
+    });
+  }
 }
 
 export function buildPoster(seriesIndex, posterIndex) {
-  nextId = 1;
   const series = SERIES[seriesIndex];
-  const rng = makeRng("poster-" + series.id + "-" + posterIndex);
   const objects = [];
-  objects.push(obj("moon", 528, 34, 54, 54, "crescent moon", { ink: "accent" }));
-  objects.push(obj("stars", 40, 26, 420, 70, "field of stars", { n: 11 }));
-  skyline(rng, series).forEach((o) => objects.push(o));
-  objects.push(focusObject(series));
-  stalls(rng).forEach((o) => objects.push(o));
-  patches(rng).forEach((o) => objects.push(o));
-  groups(rng).forEach((o) => objects.push(o));
-  props(rng, series).forEach((o) => objects.push(o));
-  figures(rng, series).forEach((o) => objects.push(o));
-  signs(series, posterIndex).forEach((o) => objects.push(o));
-  objects.push(obj("border", 0, 0, 640, 480, "poster border", {}));
+  let slot = 0;
+  const push = (type, x, y, w, h, label, ink, extra) => {
+    slot += 1;
+    const obj = makeObject(slot, type, x, y, w, h, label, ink, extra);
+    obj.seed = seedFor(seriesIndex, posterIndex, slot);
+    objects.push(obj);
+    return obj;
+  };
+  skyObjects(push);
+  buildingRow(seriesIndex, posterIndex, push);
+  focusObject(series, push);
+  stallRow(push);
+  groundBands(push);
+  groupRows(push);
+  propRow(series, push);
+  figureRows(series, seriesIndex, posterIndex, push);
+  signObjects(series, push);
+  push('border', 0, 0, 640, 480, 'poster border', 'mid');
   return { series, seriesIndex, posterIndex, objects };
 }
 
-export function objectCenter(o) {
-  return { x: o.x + o.w / 2, y: o.y + o.h / 2 };
+export function objectCenter(obj) {
+  return { x: obj.x + obj.w / 2, y: obj.y + obj.h / 2 };
 }

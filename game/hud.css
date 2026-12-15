@@ -181,3 +181,94 @@ html, body {
   cursor: pointer;
 }
 .overlay-button:hover { background: #a52a3a; }
+
+/* Spoilage stack as a timer: striped rising sheets, a bold TIME
+   label, and a red line that reads as a deadline, not a shelf. */
+.hud-stack {
+  border: 3px solid #0a1030;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(248, 241, 222, 0.16) 0 46px,
+      rgba(248, 241, 222, 0) 46px 92px
+    ),
+    #141b45;
+}
+.stack-fill {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      #f4ead3 0 7px,
+      #d9c9a3 7px 9px,
+      #f4ead3 9px 16px
+    );
+  border-top: 4px solid #d7263d;
+}
+.stack-label {
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: #0a1030;
+  background: #ffc63a;
+  padding: 2px 14px;
+  border: 3px solid #0a1030;
+}
+.stack-label::before {
+  content: 'TIME — ';
+  color: #b51f36;
+}
+.stack-red {
+  font-size: 26px;
+  font-weight: 900;
+  color: #ffffff;
+  background: #d7263d;
+  padding: 2px 12px;
+  border: 3px solid #0a1030;
+}
+.stack-line {
+  background: #d7263d;
+  height: 6px;
+}
+.hud-stack::after {
+  content: 'RISING ▲ ▲ ▲';
+  position: absolute;
+  right: 190px;
+  top: 6px;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #ffc63a;
+}
+.stack-fill {
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(215, 38, 61, 0.35) 0 14px,
+      rgba(215, 38, 61, 0) 14px 28px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      #f4ead3 0 7px,
+      #d9c9a3 7px 9px,
+      #f4ead3 9px 16px
+    );
+}
+.stack-fill {
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(215, 38, 61, 0.16) 0 14px,
+      rgba(215, 38, 61, 0) 14px 28px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      #f4ead3 0 7px,
+      #d9c9a3 7px 9px,
+      #f4ead3 9px 16px
+    );
+}
+.hud-stack::after {
+  background: #0a1030;
+  padding: 2px 10px;
+  border: 2px solid #ffc63a;
+}
