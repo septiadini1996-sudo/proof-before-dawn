@@ -28,8 +28,8 @@ function skyObjects(push) {
 }
 
 function buildingRow(seriesIndex, posterIndex, push) {
-  const widths = [85, 58, 86, 66, 64, 57, 54, 71];
-  const heights = [121, 172, 214, 161, 126, 172, 108, 155];
+  const widths = [70, 48, 71, 54, 52, 47, 44, 58];
+  const heights = [104, 148, 184, 138, 108, 148, 93, 133];
   let x = 18;
   for (let i = 0; i < widths.length; i += 1) {
     const lift = ((posterIndex + i) % 3) * 9;
@@ -49,7 +49,7 @@ function focusObject(series, push) {
 }
 
 function stallRow(push) {
-  const xs = [42, 200, 360, 490];
+  const xs = [36, 196, 372, 512];
   for (let i = 0; i < xs.length; i += 1) {
     push('stall', xs[i], 286, 118, 86, 'market stall',
       i % 2 === 0 ? 'mid' : 'accent', { stripes: 7 });
@@ -92,9 +92,9 @@ function figureRows(series, seriesIndex, posterIndex, push) {
   // horizontal gaps stay wider than one figure so silhouettes never
   // merge into a crowd at thumbnail size.
   const rows = [
-    { y: 310, w: 26, h: 34, xs: [38, 180, 323, 506] },
-    { y: 352, w: 30, h: 42, xs: [66, 211, 372, 501] },
-    { y: 392, w: 34, h: 46, xs: [108, 239, 402, 539] },
+    { y: 310, w: 26, h: 34, xs: [32, 176, 340, 522] },
+    { y: 352, w: 30, h: 42, xs: [58, 204, 386, 516] },
+    { y: 392, w: 34, h: 46, xs: [98, 232, 420, 548] },
   ];
   let n = 0;
   for (const row of rows) {
