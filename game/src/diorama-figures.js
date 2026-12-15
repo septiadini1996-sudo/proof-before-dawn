@@ -1,10 +1,10 @@
-// Diorama figures for the press-room posters.
+// Toy-diorama people for the night-shift press posters.
 //
-// Every figure is a small character, not a marker: a large readable head,
-// a cel-shaded coat in the series ink, a scarf, arms that act out the
-// pose, walking legs, shoes, and a soft oval shadow that grounds the
-// figure on the poster floor. Hats and poses give each figure a distinct
-// silhouette at thumbnail size, the way a toy diorama reads from afar.
+// A figure here is a character with a big readable head, a cel-shaded
+// coat in the series ink, a scarf at the neck, arms acting out the pose,
+// striding legs, shoes, and an oval shadow pinning it to the poster
+// floor. Hat and pose together give every person a silhouette that
+// still reads when the jury shrinks the cover to a thumbnail.
 
 export function inkColor(series, role) {
   if (role === "accent") return series.accent;
