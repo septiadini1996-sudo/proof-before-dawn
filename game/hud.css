@@ -248,3 +248,6 @@ html, body {
   padding: 2px 10px;
   border: 2px solid #ffc63a;
 }
+
+/* Dawn frame: softer surround so the poster diorama carries the eye. */
+body { background: #9b7b96 !important; }
