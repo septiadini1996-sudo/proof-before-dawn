@@ -1,5 +1,6 @@
 // Boot, state, input and the render loop for the press room.
-import { MODES, dawnTone, posterTitle } from "./catalog.js";
+import { MODES, POSTERS_PER_SERIES, dawnTone, posterTitle } from "./catalog.js";
+import { catalogueSentence } from "./catalogue-proof.js";
 import { posterWithFaults } from "./fault-plan.js";
 import { drawPoster } from "./draw-poster.js";
 import { drawRack } from "./screen-rack.js";
@@ -261,7 +262,7 @@ function finishRun(won) {
   );
   if (button) {
     button.addEventListener("click", () => {
-      const nextPoster = (state.posterIndex + 1) % 4;
+      const nextPoster = (state.posterIndex + 1) % POSTERS_PER_SERIES;
       const nextSeries =
         nextPoster === 0 ? (state.seriesIndex + 1) % 6 : state.seriesIndex;
       startPoster(nextSeries, nextPoster, state.mode);
@@ -328,7 +329,7 @@ canvas.addEventListener("pointerdown", (event) => {
       state.mode = MODES[modeIndex].id;
       if (state.mode === "daily") {
         const rng = makeRng(dailySeed(new Date()));
-        startPoster(rng.int(0, 5), rng.int(0, 3), "daily");
+        startPoster(rng.int(0, 5), rng.int(0, POSTERS_PER_SERIES - 1), "daily");
       }
     }
     return;
@@ -423,7 +424,7 @@ if (diffParams.get("shot") === "diff") {
     "PROOF BEFORE DAWN",
     "You are the night proofreader. Compare THE PROOF with THE PRESS SHEET, " +
       "stamp every fault, and save the run before the spoilage stack hits the red line. " +
-      "24 posters · 288 faults · 12 fault kinds · 4 modes. Keys: arrows + Enter, H loupe, P pause, R rack, L ledger.",
+      catalogueSentence() + ". Keys: arrows + Enter, H loupe, P pause, R rack, L ledger.",
     "Start the shift"
   );
   state.finished = true;

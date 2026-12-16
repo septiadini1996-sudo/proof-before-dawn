@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pixel diff test: proof vs press sheet for all 24 posters.
+"""Pixel diff test: proof vs press sheet for all 36 posters.
 
 Renders both panels with no stamps or HUD, diffs them, dilates the
 diff mask so nearby components merge into clusters, then checks that
@@ -94,8 +94,8 @@ def main():
     threading.Thread(target=server.serve_forever, daemon=True).start()
     failures = 0
     try:
-        for index in range(24):
-            series, poster = divmod(index, 4)
+        for index in range(36):
+            series, poster = divmod(index, 6)
             png = f"/tmp/proof-diff-{index}.png"
             url = (
                 f"http://127.0.0.1:{port}/index.html"
@@ -153,9 +153,9 @@ def main():
     finally:
         server.shutdown()
     if failures:
-        print(f"DIFF TEST FAIL {failures}/24")
+        print(f"DIFF TEST FAIL {failures}/36")
         raise SystemExit(1)
-    print("DIFF TEST PASS 24/24")
+    print("DIFF TEST PASS 36/36")
 
 
 if __name__ == "__main__":

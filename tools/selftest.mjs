@@ -2,6 +2,7 @@
 import { POSTER_COUNT, FAULT_COUNT, FAULT_KIND_COUNT, MODE_COUNT, MODES } from "../game/src/catalog.js";
 import { FAULT_KINDS } from "../game/src/fault-kinds.js";
 import { allPosters } from "../game/src/fault-plan.js";
+import { catalogueProof } from "../game/src/catalogue-proof.js";
 
 const posters = allPosters();
 let faults = 0;
@@ -49,4 +50,9 @@ if (failures) {
   console.error("SELFTEST FAIL " + failures);
   process.exit(1);
 }
+const proof = catalogueProof();
+if (!proof.verified || proof.posters !== POSTER_COUNT || proof.faults !== FAULT_COUNT) {
+  throw new Error("catalogue proof failed: " + proof.label);
+}
+console.log(proof.label + " · verified " + proof.verified);
 console.log("SELFTEST PASS");

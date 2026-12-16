@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/septiadini1996-sudo/proof-before-dawn/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
 [![reward](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/septiadini1996-sudo/proof-before-dawn/reward.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
 
-**PROOF BEFORE DAWN - every fault you stamp saves the press run before the spoilage stack buries the shop: 24 posters, 288 faults, 12 fault kinds, 6 poster series, 4 modes**
+**PROOF BEFORE DAWN - every fault you stamp saves the press run before the spoilage stack buries the shop: 36 posters, 432 faults, 12 fault kinds, 6 poster series, 4 modes**
 
 You are the night proofreader in a risograph print shop. Compare
 THE PROOF with THE PRESS SHEET, stamp every printing fault, and save
@@ -27,9 +27,9 @@ the run before the spoilage stack hits the red line.
 
 ## Catalogue
 
-- 24 posters in 6 series: Night Fair, Rooftop Observatory, Station
+- 36 posters in 6 series, six posters in every series: Night Fair, Rooftop Observatory, Station
   Departures, Theatre Marquee, Lighthouse Regatta and Bakery Row.
-- 288 faults, 12 per poster, across 12 fault kinds that unlock as
+- 432 faults, 12 per poster, across 12 fault kinds that unlock as
   the series get harder.
 - 4 modes: Hunt (12 faults, 3:00), Rush (6 faults, 60 seconds),
   Zen (no timer, no penalty) and Daily (one seeded poster a day).
@@ -47,7 +47,7 @@ the run before the spoilage stack hits the red line.
 Every poster is a list of named objects. The proof draws the list
 as-is; the press sheet draws the same list after twelve named
 mutations, so the panels cannot differ anywhere else. A pixel diff
-test renders both panels for all 24 posters and checks that every
+test renders both panels for all 36 posters and checks that every
 diff cluster sits on a planted fault. The HUD is DOM and CSS; the
 posters are canvas. No network, no external fonts, no audio files.
 

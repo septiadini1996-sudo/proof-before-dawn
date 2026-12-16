@@ -3,6 +3,7 @@
 import { SERIES, MODES, HUD_CREAM, HUD_PLATE } from "./catalog.js";
 import { drawPoster } from "./draw-poster.js";
 import { posterWithFaults } from "./fault-plan.js";
+import { catalogueNumbers } from "./catalogue-proof.js";
 
 export function drawRack(ctx, progress) {
   ctx.fillStyle = "#101736";
@@ -15,12 +16,7 @@ export function drawRack(ctx, progress) {
   ctx.fillStyle = "#ffc63a";
   ctx.fillText("THE PLATE RACK · pick a series, stamp its faults", 42, 112);
   // catalogue numbers, huge
-  const numbers = [
-    ["24", "POSTERS"],
-    ["288", "FAULTS"],
-    ["12", "FAULT KINDS"],
-    ["4", "MODES"],
-  ];
+  const numbers = catalogueNumbers();
   numbers.forEach(([value, label], i) => {
     const x = 760 + i * 128;
     ctx.fillStyle = HUD_PLATE;

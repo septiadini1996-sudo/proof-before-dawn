@@ -1,6 +1,6 @@
 // Shift ledger: the codex of all twelve fault kinds, each one proven
 // with a real before / after example instead of an abstract icon.
-import { FAULT_COUNT, POSTER_COUNT } from "./catalog.js";
+import { catalogueProof } from "./catalogue-proof.js";
 import { FAULT_KINDS, kindsForSeries } from "./fault-kinds.js";
 import { drawFaultPair, KIND_PROOF } from "./fault-evidence.js";
 import { totalStars } from "./progress.js";
@@ -127,7 +127,7 @@ export function drawLedger(ctx, progress, opts) {
     [String(stars), "STARS EARNED"],
     [String(sheets), "SHEETS SAVED"],
     [best, "BEST SHIFT"],
-    [`${POSTER_COUNT} · ${FAULT_COUNT}`, "POSTERS · FAULTS"],
+    [catalogueProof().shortLabel, "POSTERS · FAULTS"],
   ];
   values.forEach(([value, label], i) => {
     statBox(ctx, margin + i * (cardW + gap), statsY, cardW, statsH, value, label);

@@ -3,6 +3,7 @@
 import { kindSlots, faultCaption, kindById } from "./fault-kinds.js";
 import { buildPoster, objectCenter } from "./scene-build.js";
 import { makeRng } from "./rng.js";
+import { POSTERS_PER_SERIES, SERIES_COUNT } from "./catalog.js";
 
 const TARGETS = {
   missing: ["prop", "lamp", "crate", "figure", "moon"],
@@ -118,8 +119,8 @@ export function posterWithFaults(seriesIndex, posterIndex) {
 
 export function allPosters() {
   const out = [];
-  for (let s = 0; s < 6; s++) {
-    for (let p = 0; p < 4; p++) out.push(posterWithFaults(s, p));
+  for (let s = 0; s < SERIES_COUNT; s++) {
+    for (let p = 0; p < POSTERS_PER_SERIES; p++) out.push(posterWithFaults(s, p));
   }
   return out;
 }

@@ -1,9 +1,10 @@
 // Catalogue numbers are data, printed on screen and checked by selftest.
-export const POSTER_COUNT = 24;
-export const FAULT_COUNT = 288;
+export const POSTER_COUNT = 36;
+export const FAULT_COUNT = 432;
 export const FAULT_KIND_COUNT = 12;
 export const MODE_COUNT = 4;
 export const SERIES_COUNT = 6;
+export const POSTERS_PER_SERIES = 6;
 export const FAULTS_PER_POSTER = 12;
 export const PAPER = "#f4ead3";
 export const PRESS_ROOM = "#101736";
